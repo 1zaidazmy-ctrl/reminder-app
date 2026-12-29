@@ -1,0 +1,32 @@
+services:
+  reminder-server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    image: reminder-app-server
+    restart: unless-stopped
+    ports:
+      - "${PORT:-4000}:4000"
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      # Required. Generate with:
+      #   node -e "console.log(require('crypto').randomBytes(24).toString('base64url'))"
+      API_KEY: ${API_KEY:?set API_KEY in a .env file next to this compose file}
+      DEFAULT_TIMEZONE: ${DEFAULT_TIMEZONE:-Asia/Kolkata}
+      DEFAULT_PROVIDER: ${DEFAULT_PROVIDER:-dry}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+
+      # Official Cloud API
+      WA_PHONE_NUMBER_ID: ${WA_PHONE_NUMBER_ID:-}
+      WA_ACCESS_TOKEN: ${WA_ACCESS_TOKEN:-}
+      WA_BUSINESS_ACCOUNT_ID: ${WA_BUSINESS_ACCOUNT_ID:-}
+
+      # Linked-device bridge (unofficial)
+      BRIDGE_ENABLED: ${BRIDGE_ENABLED:-false}
+    volumes:
+      # The database and the WhatsApp session must survive restarts.
+      - reminder-data:/data
+
+volumes:
+  reminder-data:

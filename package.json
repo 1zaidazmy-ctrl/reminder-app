@@ -1,0 +1,23 @@
+{
+  "name": "reminder-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Schedule recurring WhatsApp messages from templates with time-aware variables.",
+  "workspaces": [
+    "server"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run dev -w server",
+    "build": "npm run build -w server",
+    "start": "npm run start -w server",
+    "test": "npm run test -w server",
+    "mobile": "npm --prefix mobile run start"
+  },
+  "allowScripts": {
+    "better-sqlite3": true,
+    "esbuild": true
+  }
+}
